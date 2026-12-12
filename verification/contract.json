@@ -1,0 +1,8 @@
+{
+  "scope": "实现 JSON Patch 的单次 replace，保留路径外原文字节，支持根节点。尚无 add、remove、move 和批量补丁。",
+  "domain": "8 个数组位置分别以合法与非法 JSON 替换，并覆盖越界路径。",
+  "mutant": [
+    "    if !valid(value) { return str(\"invalid replacement at \", path); } return pointer_diagnostic(text, path);",
+    "    if value.len == 0 { return str(\"invalid replacement at \", path); } return pointer_diagnostic(text, path);"
+  ]
+}
