@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `a974b38bef3b50c0f00e4c584f4d13178612c906`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9a54c5af74706eb6c1a577a2f9488bfcba756aee`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为实现 JSON Patch 的单次 replace，保留路径外原文字节，支持根节点。尚无 add、remove、move 和批量补丁。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 8 个，为假的有 24 个。
 - 输入边界为8 个数组位置分别以合法与非法 JSON 替换，并覆盖越界路径。
