@@ -2,6 +2,12 @@
 
 All notable changes to `k-json-patch` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `replace_patch`, `test_patch`, `copy_patch`, and `remove_patch`.
+- Optimized `apply_patch` and `resolve_pointer` to eliminate redundant document parses and per-element string allocations.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

@@ -1,15 +1,15 @@
-# 文档补丁应用接口草案
+# `json_patch` API
 
-建议导入名为 `json_patch`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `json_patch`
 
-```text
-apply_patch(input, options) -> Result
-patch_diagnostic(error) -> Diagnostic
-```
+## Public Functions
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 文档节点与选项，首个夹具使用「为文档补丁应用构造最小有效文档节点与选项，调用 apply_patch。对照组覆盖对象、数组、空值和 Unicode 键」 |
-| 成功 | 返回节点或结构化错误，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。嵌套超限时终止并报告路径 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `valid(text: const u8[:]) -> bool` — Returns `true` if `text` is valid JSON.
+- `resolve_pointer(text: const u8[:], pointer: const u8[:]) -> i64, i64` — Resolves RFC 6901 JSON Pointer `pointer` in `text`, returning byte span `(lo, hi)` or `(-1, -1)`.
+- `pointer_diagnostic(text: const u8[:], p: const u8[:]) -> u8[>..]` — Returns `""` if resolvable, otherwise an error message.
+- `patch_diagnostic(text: const u8[:], path: const u8[:], value: const u8[:]) -> u8[>..]` — Validates both `value` and `path` in `text`.
+- `apply_patch(text: const u8[:], path: const u8[:], value: const u8[:], out: u8[>..]&) -> bool` — Replaces the JSON value at `path` with `value`, appending the result to `out`.
+- `replace_patch(text: const u8[:], path: const u8[:], value: const u8[:], out: u8[>..]&) -> bool` — Explicit alias for `apply_patch` (RFC 6902 `replace`).
+- `test_patch(text: const u8[:], path: const u8[:], expected: const u8[:]) -> bool` — RFC 6902 `test`: checks whether the value at `path` equals `expected`.
+- `copy_patch(text: const u8[:], from_path: const u8[:], to_path: const u8[:], out: u8[>..]&) -> bool` — RFC 6902 `copy`: copies the value at `from_path` to `to_path`, appending the result to `out`.
+- `remove_patch(text: const u8[:], path: const u8[:], out: u8[>..]&) -> bool` — RFC 6902 `remove`: removes the object member or array element at `path`, appending the result to `out`.
