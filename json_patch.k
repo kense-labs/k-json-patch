@@ -3,10 +3,10 @@ namespace json_patch;
 import std;
 import json;
 
-fn valid(text: const u8[:]) -> bool {
+inline fn valid(text: const u8[:]) -> bool {
     var r = json::reader(text); json::skip(r); return json::finish(r);
 }
-fn child(text: const u8[:], key: const u8[:]) -> i64, i64 {
+inline fn child(text: const u8[:], key: const u8[:]) -> i64, i64 {
     var r = json::reader(text); let kind = json::peek(r);
     if kind != '{' && kind != '[' { return -1, -1; }
     r.pos += 1; var index = 0;
@@ -44,11 +44,11 @@ fn resolve_pointer(text: const u8[:], pointer: const u8[:]) -> i64, i64 {
     }
     return lo, hi;
 }
-fn pointer_diagnostic(text: const u8[:], p: const u8[:]) -> u8[>..] {
+inline fn pointer_diagnostic(text: const u8[:], p: const u8[:]) -> u8[>..] {
     let a, b = resolve_pointer(text, p); if a < 0 { return str("invalid document or path ", p); } return str("");
 }
 
-fn patch_diagnostic(text: const u8[:], path: const u8[:], value: const u8[:]) -> u8[>..] {
+inline fn patch_diagnostic(text: const u8[:], path: const u8[:], value: const u8[:]) -> u8[>..] {
     if !valid(value) { return str("invalid replacement at ", path); } return pointer_diagnostic(text, path);
 }
 fn apply_patch(text: const u8[:], path: const u8[:], value: const u8[:], out: u8[>..]&) -> bool {
