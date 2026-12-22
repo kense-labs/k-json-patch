@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `da41e905e3ebc414b05f292120cac5f01acd3320`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9be7da2b3eb648bfb305662e03ec83c1ba1e3165`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为实现 JSON Patch 的单次 replace，保留路径外原文字节，支持根节点。尚无 add、remove、move 和批量补丁。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 8 个，为假的有 24 个。
+- [独立判据及枚举](model.k) 生成 35 个观察值，期望为真的有 11 个，为假的有 24 个。
 - 输入边界为8 个数组位置分别以合法与非法 JSON 替换，并覆盖越界路径。
-- 契约文件 SHA-256 为 `a16b75969862beadf9baeea7b83f40ae3181d8f301f71eafb7c52d9f24fd8c3e`。
+- 契约文件 SHA-256 为 `4d6e5e2d9b6162014c7b5fe7cdaf2cf8cf2cab2451631e676e7c1af143f6edf0`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
+states: 69 generated, 35 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=34 Evaluate=34
 VERDICT: PASS
-states: 65 generated, 33 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=32 Evaluate=32
+states: 71 generated, 36 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=35 Evaluate=35
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !valid(value) { return str("invalid replacement at ", path); } return pointer_diagnostic(text, path);` 改为 `    if value.len == 0 { return str("invalid replacement at ", path); } return pointer_diagnostic(text, path);` 后，第 16 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !valid(value) { return str("invalid replacement at ", path); } return pointer_diagnostic(text, path);` 改为 `    if value.len == 0 { return str("invalid replacement at ", path); } return pointer_diagnostic(text, path);` 后，第 34 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
