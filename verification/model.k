@@ -21,4 +21,7 @@ fn main() {
     var rm: u8[>..] = [];
     let ok_rm = json_patch::remove_patch("[1,2,3]", "/1", rm);
     law(33, true, ok_rm, rm[..] == "[1,3]");
+
+    let message = json_patch::patch_diagnostic("[0]", "/0", "[");
+    law(34, true, message[..] == "invalid replacement at /0", message.len > 0);
 }
