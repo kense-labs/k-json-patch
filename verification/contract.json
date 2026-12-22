@@ -4,5 +4,12 @@
   "mutant": [
     "    if !valid(value) { return str(\"invalid replacement at \", path); } return pointer_diagnostic(text, path);",
     "    if value.len == 0 { return str(\"invalid replacement at \", path); } return pointer_diagnostic(text, path);"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 35,
+    "prefix": 34,
+    "previousFull": 32,
+    "previousSource": "da41e905e3ebc414b05f292120cac5f01acd3320",
+    "preservedRowsSha256": "e1a88cc1f95fb48de5fe1da912dd0c74e05c9df65f63c387e8d73ebfb55da54f"
+  }
 }
